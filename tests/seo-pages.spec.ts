@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const serviceRoutes = [
+	'/services/',
 	'/services/spring-boot-development/',
 	'/services/java-development/',
 	'/services/saas-development/',
@@ -54,7 +55,7 @@ test.describe('SEO landing pages', () => {
 });
 
 test('generated sitemap contains all requested landing pages', async ({ request }) => {
-	const response = await request.get('http://127.0.0.1:3000/sitemap-0.xml');
+	const response = await request.get('/sitemap-0.xml');
 	expect(response.ok()).toBeTruthy();
 	const sitemap = await response.text();
 

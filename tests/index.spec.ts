@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3000/';
+
 test.describe('mobile version of nav', () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto('/');
@@ -21,7 +23,7 @@ test.describe('ui test', () => {
 	});
 
 	test('website is shown correctly', async ({ page }) => {
-		await expect(page).toHaveURL('http://localhost:3000/');
+		await expect(page).toHaveURL(baseURL);
 		await expect(page).toHaveTitle('Full-Stack Developer in Nepal | Suroj Dangol');
 		const metaDescription = page.locator("meta[name='description']");
 		await expect(metaDescription).toHaveAttribute(
@@ -54,18 +56,18 @@ test.describe('ui test', () => {
 		if (!isMobile) {
 			await expect(header).toBeVisible();
 			await header.getByText('About').click();
-			await expect(page).toHaveURL('http://localhost:3000/#about');
+			await expect(page).toHaveURL(new URL('/#about', baseURL).toString());
 			await header.getByText('Projects').click();
-			await expect(page).toHaveURL('http://localhost:3000/#projects');
+			await expect(page).toHaveURL(new URL('/#projects', baseURL).toString());
 			await header.getByText('Contact').click();
-			await expect(page).toHaveURL('http://localhost:3000/#contact');
+			await expect(page).toHaveURL(new URL('/#contact', baseURL).toString());
 		}
 	});
 });
 
 test.describe('testing button functionalities', () => {
 	test.beforeEach(async ({ page }) => {
-		await page.goto('http://localhost:3000/');
+		await page.goto(baseURL);
 	});
 
 	test('back to top button is working', async ({ page }) => {

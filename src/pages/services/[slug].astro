@@ -53,7 +53,7 @@ export function getStaticPaths() {
 			['Ongoing product development', 'Extend an existing product, investigate technical issues, and help teams make informed implementation decisions.'],
 		],
 		steps: ['Discuss users, business goals, existing product context, and constraints.', 'Separate essential first-release scope from later opportunities.', 'Deliver and review in clear increments with agreed acceptance criteria.', 'Document decisions and prioritize the next product improvements.'],
-		related: ['/technologies/saas-development/', '/technologies/aws/'],
+		related: ['/technologies/spring-boot/', '/technologies/aws/'],
 	},
 	{
 		slug: 'wordpress-development',
@@ -87,7 +87,7 @@ export function getStaticPaths() {
 			['Testing and maintainability', 'Consider compatibility, failure handling, data validation, and a practical update and handover approach.'],
 		],
 		steps: ['Describe the workflow and why current plugins are insufficient.', 'Review APIs, data, permissions, compatibility, and edge cases.', 'Agree on a small deliverable and test it in a suitable environment.', 'Document configuration, limitations, and future maintenance needs.'],
-		related: ['/technologies/wordpress/', '/services/wordpress-development/'],
+		related: ['/services/wordpress-development/', '/services/payment-gateway-integration/'],
 	},
 	{
 		slug: 'payment-gateway-integration',
@@ -138,7 +138,7 @@ export function getStaticPaths() {
 			['Backups and operational handover', 'Clarify backup ownership, restore expectations, monitoring, and escalation responsibilities.'],
 		],
 		steps: ['Share the server role, issue, provider, and urgency.', 'Agree on safe access, backups, scope, and change approval.', 'Investigate or implement changes with appropriate validation.', 'Record changes, remaining risks, and ongoing support responsibilities.'],
-		related: ['/technologies/aws/', '/technologies/linux-administration/'],
+		related: ['/technologies/aws/', '/technology-stack/'],
 	},
 	];
 	return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));

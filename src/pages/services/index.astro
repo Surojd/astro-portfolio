@@ -1,0 +1,116 @@
+---
+import Schema from '@components/Schema.astro';
+import Layout from '@layouts/Layout.astro';
+
+const services = [
+	{
+		name: 'Spring Boot Development',
+		href: '/services/spring-boot-development/',
+		description: 'Build, extend, or maintain Spring Boot APIs and Java applications.',
+	},
+	{
+		name: 'Java Development',
+		href: '/services/java-development/',
+		description: 'Develop and improve Java backends, integrations, and business applications.',
+	},
+	{
+		name: 'SaaS Development',
+		href: '/services/saas-development/',
+		description: 'Plan, build, and extend SaaS products and their application workflows.',
+	},
+	{
+		name: 'WordPress Development',
+		href: '/services/wordpress-development/',
+		description: 'Develop and improve WordPress sites, integrations, and existing installations.',
+	},
+	{
+		name: 'Plugin Development',
+		href: '/services/plugin-development/',
+		description: 'Plan and build custom WordPress plugins for specific business workflows.',
+	},
+	{
+		name: 'Payment Gateway Integration',
+		href: '/services/payment-gateway-integration/',
+		description: 'Integrate and test payment workflows in web applications.',
+	},
+	{
+		name: 'AWS Consulting',
+		href: '/services/aws-consulting/',
+		description: 'Get application-focused help with AWS deployment and architecture decisions.',
+	},
+	{
+		name: 'VPS Management',
+		href: '/services/vps-management/',
+		description: 'Get scoped help with VPS setup, troubleshooting, migration, and maintenance.',
+	},
+];
+const description =
+	'Explore software development services from Suroj Dangol, including Java, Spring Boot, SaaS, WordPress, payment integration, AWS, and VPS support.';
+const schemas = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		name: 'Software Development Services',
+		description,
+		url: new URL('/services/', Astro.site).href,
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+			{
+				'@type': 'ListItem',
+				position: 2,
+				name: 'Services',
+				item: new URL('/services/', Astro.site).href,
+			},
+		],
+	},
+];
+---
+
+<Layout
+	title="Software Development Services"
+	meta={{
+		title: 'Software Development Services | Suroj Dangol',
+		description,
+		url: '/services/',
+	}}
+>
+	<Schema schema={schemas} />
+	<main class="mx-auto max-w-6xl px-5 pb-16 pt-16 md:pt-24">
+		<nav aria-label="Breadcrumb" class="mb-6 text-sm text-gray-600 dark:text-gray-300">
+			<ol class="flex gap-2">
+				<li><a class="underline hover:text-orange" href="/">Home</a><span aria-hidden="true"> / </span></li>
+				<li><span aria-current="page">Services</span></li>
+			</ol>
+		</nav>
+		<header class="mb-10 max-w-3xl">
+			<p class="mb-3 font-semibold uppercase tracking-wide text-orange">Work with me</p>
+			<h1 class="mb-5 text-4xl font-bold md:text-5xl">Software development services</h1>
+			<p class="text-lg leading-relaxed">
+				Explore development and consulting services for teams building or improving business
+				software. Each engagement starts with the project context, goals, constraints, and a clear
+				scope.
+			</p>
+		</header>
+		<section aria-label="Available software development services">
+			<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+				{services.map((service) => (
+					<article class="rounded-xl border border-gray-300 p-6 dark:border-gray-700">
+						<h2 class="mb-3 text-xl font-semibold">
+							<a class="underline decoration-orange underline-offset-4 hover:text-orange" href={service.href}>
+								{service.name}
+							</a>
+						</h2>
+						<p class="leading-relaxed">{service.description}</p>
+					</article>
+				))}
+			</div>
+		</section>
+		<p class="mt-10">
+			Not sure which service fits? <a class="underline hover:text-orange" href="/#contact">Describe your project</a>.
+		</p>
+	</main>
+</Layout>
