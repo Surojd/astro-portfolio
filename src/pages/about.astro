@@ -1,15 +1,18 @@
 ---
 import HeroPage from '@components/About.astro';
 import Layout from '@layouts/Layout.astro';
+import { yearsLabel } from '@utils/years.js';
+
+const description =
+	`Learn about Suroj Dangol, a senior full-stack developer and software consultant based in Khokana, Lalitpur, Nepal. ${yearsLabel()} years of experience in Java, Spring Boot, React, Flutter, AWS, SaaS development, and custom web applications. Available for hire: remote contract, dedicated developer, and project-based engagements for startups and SMEs worldwide.`;
 ---
 
 <Layout
 	title="About"
 	page={1}
 	meta={{
-		title: 'About Suroj Dangol | Full-Stack Developer',
-		description:
-			'Learn about Suroj Dangol, a full-stack developer based in Khokana, Lalitpur, Nepal, working with teams on Java, Spring Boot, web, and mobile software.',
+		title: 'About Suroj Dangol | Full-Stack Developer & Software Consultant in Nepal',
+		description,
 		url: '/about/',
 	}}
 >

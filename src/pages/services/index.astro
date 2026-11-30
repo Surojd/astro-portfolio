@@ -45,7 +45,7 @@ const services = [
 	},
 ];
 const description =
-	'Explore software development services from Suroj Dangol, including Java, Spring Boot, SaaS, WordPress, payment integration, AWS, and VPS support.';
+	'Hire Suroj Dangol for software development services: custom web development, SaaS product development, Spring Boot APIs, Java backends, WordPress, payment gateway integration, AWS consulting, and VPS management. Available for remote contract, dedicated hiring, and project-based work for startups and SMEs worldwide.';
 const schemas = [
 	{
 		'@context': 'https://schema.org',
@@ -67,13 +67,22 @@ const schemas = [
 			},
 		],
 	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: 'Full-Stack Web Development',
+		description: 'End-to-end full-stack web development services for custom applications, SaaS products, and business software. Java, Spring Boot, React, Flutter, AWS.',
+		provider: { '@type': 'Person', name: 'Suroj Dangol', url: new URL('/about/', Astro.site).href },
+		areaServed: 'Worldwide',
+		serviceType: 'Software Development',
+	},
 ];
 ---
 
 <Layout
 	title="Software Development Services"
 	meta={{
-		title: 'Software Development Services | Suroj Dangol',
+		title: 'Software Development Services | Hire Full-Stack Developer Suroj Dangol',
 		description,
 		url: '/services/',
 	}}

@@ -4,10 +4,14 @@ import Section from '@layouts/Section.astro';
 import { Icon } from 'astro-icon/components';
 import { Image } from 'astro:assets';
 import Next from './ui/Next.astro';
+import { yearsLabel } from '@utils/years.js';
+
+const hireLine = `Hire a senior full-stack developer for custom web development, SaaS products, Spring Boot APIs,
+React applications, and cloud deployments. ${yearsLabel()} years building scalable software for startups and SMEs worldwide.`;
 ---
 
 <Section>
-	<h1 class="hidden">Suroj Dangol</h1>
+	<h1 class="hidden">Suroj Dangol — Full-Stack Developer</h1>
 	<div
 		data-testid="hero"
 		class="flex grow flex-col items-center justify-center text-center sm:flex-row-reverse"
@@ -16,7 +20,7 @@ import Next from './ui/Next.astro';
 		<div data-testid="hero-img" class="mb-10 flex w-1/2 items-center justify-center">
 			<Image
 				src={surojd}
-				alt="Suroj Dangol"
+				alt="Suroj Dangol, Full-Stack Developer"
 				class="aspect-square rounded-full object-cover"
 				loading="lazy"
 				fetchpriority="high"
@@ -33,8 +37,12 @@ import Next from './ui/Next.astro';
 					Hi! My name is <span class="text-orange">Suroj Dangol</span> and I am a Full Stack developer
 					based in Nepal.
 				</h2>
+				<p class="mb-6 text-lg text-gray-600 dark:text-gray-300 max-w-xl">
+					{hireLine}
+				</p>
 			</div>
-			<div class="mb-10">
+			<div class="mb-10 flex flex-wrap gap-4 justify-center">
+				<a class="inline-block rounded-lg bg-orange px-6 py-3 font-semibold text-white hover:opacity-90" href="#contact">Hire Me</a>
 				<a href="https://github.com/Surojd" target="_blank" rel="noopener" aria-label="github"
 					><Icon
 						class="h-8 hover:text-orange dark:hover:text-orange md:h-12"

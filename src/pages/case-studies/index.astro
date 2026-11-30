@@ -8,7 +8,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.inProgress
 	a.data.title.localeCompare(b.data.title)
 );
 const description =
-	'Browse selected software project work by Suroj Dangol across Java, Spring Boot, React, Flutter, AWS, and mobile applications.';
+	'Browse full-stack developer case studies by Suroj Dangol: Java, Spring Boot, React, Flutter, AWS, and mobile application projects. Real-world software project examples showing custom web development, SaaS products, API development, and cloud deployments for startups and SMEs worldwide.';
 const schema = {
 	'@context': 'https://schema.org',
 	'@type': 'CollectionPage',
@@ -33,7 +33,7 @@ const schema = {
 <Layout
 	title="Case Studies"
 	meta={{
-		title: 'Software Project Case Studies | Suroj Dangol',
+		title: 'Software Project Case Studies | Full-Stack Developer Portfolio',
 		description,
 		url: '/case-studies/',
 	}}

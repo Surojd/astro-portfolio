@@ -5,6 +5,7 @@ import Navbar from '@components/Navbar.astro';
 import BackToTop from '@components/ui/BackToTop.astro';
 import SEO from '@components/SEO.astro';
 import Schema from '@components/Schema.astro';
+import { yearsLabel } from '@utils/years.js';
 import type { ImageMetadata } from 'astro';
 
 export interface LayoutProps {
@@ -23,7 +24,7 @@ const { title = 'Full-Stack Developer', page, meta } = Astro.props;
 const seoTitle = meta?.title ?? `${title} | Suroj Dangol`;
 const description =
 	meta?.description ??
-	'Suroj Dangol is a full-stack developer in Nepal specializing in Java, Spring Boot, React, Flutter, and cloud software for teams worldwide.';
+	`Hire Suroj Dangol, a full-stack developer in Nepal with ${yearsLabel()} years building Java, Spring Boot, React, Flutter, and cloud applications. Available for remote contract, dedicated hiring, and project-based SaaS, web, and API development for startups and SMEs worldwide.`;
 const canonical = meta?.url ?? Astro.url.pathname;
 const image =
 	typeof meta?.image === 'string' ? meta.image : (meta?.image?.src ?? '/images/surojd.jpg');
@@ -34,7 +35,7 @@ const personSchema = {
 	url: new URL('/', Astro.site ?? 'https://surojd.com').href,
 	jobTitle: 'Full-Stack Developer and Software Consultant',
 	description:
-		'Suroj Dangol is a full-stack developer in Nepal specializing in Java, Spring Boot, React, Flutter, and cloud software for teams worldwide.',
+		`Hire Suroj Dangol, a full-stack developer in Nepal with ${yearsLabel()} years building Java, Spring Boot, React, Flutter, and cloud applications. Available for remote contract, dedicated hiring, and project-based SaaS, web, and API development for startups and SMEs worldwide.`,
 	address: {
 		'@type': 'PostalAddress',
 		addressLocality: 'Lalitpur',
@@ -47,10 +48,20 @@ const personSchema = {
 		'Flutter',
 		'AWS',
 		'SaaS development',
-		'WordPress',
+		'WordPress development',
 		'Linux administration',
 		'Payment gateway integration',
 		'Software architecture',
+		'Full-stack web development',
+		'MERN stack',
+		'Java backend development',
+		'React frontend development',
+		'REST API development',
+		'Microservices architecture',
+		'Database design',
+		'DevOps and CI/CD',
+		'Cloud deployment',
+		'Startup MVP development',
 	],
 };
 ---

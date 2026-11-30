@@ -4,15 +4,17 @@ import Hero from '@components/Hero.astro';
 import Projects from '@components/Projects.astro';
 import TechnologyStack from '@components/TechnologyStack.astro';
 import Layout from '@layouts/Layout.astro';
+import { yearsLabel } from '@utils/years.js';
 
+const description =
+	`Hire a full-stack developer in Nepal for custom web development, SaaS products, Spring Boot APIs, and React applications. ${yearsLabel()} years building scalable software for startups and SMEs worldwide. Available for remote contract, dedicated, and project-based work.`;
 ---
 
 <Layout
 	title="Full-Stack Developer"
 	meta={{
-		title: 'Full-Stack Developer in Nepal | Suroj Dangol',
-		description:
-			'Full-stack developer in Nepal building Java, Spring Boot, web, and mobile applications for teams in Nepal and worldwide.',
+		title: 'Full-Stack Developer in Nepal | Hire Suroj Dangol for Java, Spring Boot, React & SaaS',
+		description,
 		url: '/',
 	}}
 >

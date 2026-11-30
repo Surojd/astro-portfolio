@@ -7,9 +7,9 @@ export function getStaticPaths() {
 	{
 		slug: 'spring-boot',
 		name: 'Spring Boot',
-		title: 'Spring Boot Development Expertise | Suroj Dangol',
+		title: 'Spring Boot Development Expertise | Full-Stack Developer Suroj Dangol',
 		description:
-			'Explore Spring Boot backend experience across APIs, application features, integrations, and existing Java services, supported by relevant project work.',
+			'Explore Spring Boot backend experience across APIs, application features, integrations, and existing Java services. Hire a full-stack developer for Spring Boot development, custom web development, and SaaS product development.',
 		intro:
 			'Spring Boot is part of my Java backend work, including application features and APIs that need to fit an existing product, team, and operational context.',
 		areas: [
@@ -22,9 +22,9 @@ export function getStaticPaths() {
 	{
 		slug: 'java',
 		name: 'Java',
-		title: 'Java Development Expertise | Suroj Dangol',
+		title: 'Java Development Expertise | Full-Stack Developer Suroj Dangol',
 		description:
-			'Learn how Java fits into my backend and full-stack development work, from application features and APIs to existing-system improvements.',
+			'Learn how Java fits into my backend and full-stack development work, from application features and APIs to existing-system improvements. Hire a Java developer for backend development, Spring Boot APIs, and full-stack web development.',
 		intro:
 			'Java is a core part of my software development experience. I use it to build and extend application backends in the context of real product requirements.',
 		areas: [
@@ -37,9 +37,9 @@ export function getStaticPaths() {
 	{
 		slug: 'react',
 		name: 'React',
-		title: 'React Development Expertise | Suroj Dangol',
+		title: 'React Development Expertise | Full-Stack Developer Suroj Dangol',
 		description:
-			'Explore React experience for web interfaces and dashboards, including integration with backend APIs and work within existing products.',
+			'Explore React experience for web interfaces and dashboards, including integration with backend APIs and work within existing products. Hire a React developer for frontend development, full-stack web development, and SaaS product development.',
 		intro:
 			'I use React to build and improve web interfaces that connect to application backends, with attention to the product workflow and the needs of the people using it.',
 		areas: [
@@ -52,9 +52,9 @@ export function getStaticPaths() {
 	{
 		slug: 'flutter',
 		name: 'Flutter',
-		title: 'Flutter Development Expertise | Suroj Dangol',
+		title: 'Flutter Development Expertise | Full-Stack Developer Suroj Dangol',
 		description:
-			'Explore Flutter mobile application work, including cross-platform product features, backend integration, and existing-app improvements.',
+			'Explore Flutter mobile application work, including cross-platform product features, backend integration, and existing-app improvements. Hire a Flutter developer for mobile app development, cross-platform applications, and full-stack product development.',
 		intro:
 			'My Flutter work includes mobile product development and connecting app experiences with backend services. The best approach depends on the product, supported platforms, and team.',
 		areas: [
@@ -67,9 +67,9 @@ export function getStaticPaths() {
 	{
 		slug: 'aws',
 		name: 'AWS',
-		title: 'AWS Application Development Expertise | Suroj Dangol',
+		title: 'AWS Application Development Expertise | Full-Stack Developer Suroj Dangol',
 		description:
-			'Explore AWS experience in application delivery and cloud projects, including deployment context, system integrations, and operational considerations.',
+			'Explore AWS experience in application delivery and cloud projects, including deployment context, system integrations, and operational considerations. Hire for AWS consulting, cloud deployment, application delivery, and DevOps for full-stack web applications.',
 		intro:
 			'AWS has been part of delivered application projects. Cloud choices should follow workload and operational needs, so I discuss the existing environment before recommending changes.',
 		areas: [
@@ -111,6 +111,15 @@ const schemas = [
 			name: crumb.name,
 			item: new URL(crumb.item, Astro.site).href,
 		})),
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: `${technology.name} Development Services`,
+		description: `Hire Suroj Dangol for ${technology.name.toLowerCase()} development services including custom web development, SaaS products, API development, and full-stack applications.`,
+		provider: { '@type': 'Person', name: 'Suroj Dangol', url: new URL('/about/', Astro.site).href },
+		areaServed: 'Worldwide',
+		serviceType: 'Software Development',
 	},
 ];
 ---

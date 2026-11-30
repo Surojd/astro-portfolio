@@ -1,19 +1,22 @@
 ---
 import Section from '@layouts/Section.astro';
 import Next from './ui/Next.astro';
+import { yearsOfExperience } from '@utils/years.js';
+
+const years = yearsOfExperience();
 ---
 
 <Section title="About" id="about">
 	<div class="grid grow content-center w-full gap-2 text-justify p-4">
 		<p>
-			As a seasoned Full Stack Programmer with 8 years of experience, I bring a wealth of knowledge
+			As a seasoned Full Stack Programmer with { years } years of experience, I bring a wealth of knowledge
 			and skill to the table. My specialization in Java technologies allows me to deliver
-			high-quality software solutions, utilizing frameworks and tools such as Java Swing, Spring
+			high-quality software solutions, utilizing frameworks and tools such as Java, Spring
 			Boot, and Flutter. Additionally, my proficiency in JavaScript programming enables me to create
-			dynamic and responsive applications. I have led teams to success in various projects, ensuring
+			dynamic and responsive applications with React. I have led teams to success in various projects, ensuring
 			high-quality deliverables and client satisfaction. My expertise spans across multiple
 			frameworks and systems, including Spring Boot, React.js, and Flutter, making me a versatile
-			and valuable asset in any development environment.
+			and valuable asset for full-stack web development, SaaS products, and custom application development.
 		</p>
 		<p>
 			Known for my problem-solving skills and dedication to over-delivering, I consistently provide
@@ -24,6 +27,11 @@ import Next from './ui/Next.astro';
 			delivering tailored solutions that meet their unique needs and exceed their expectations. My
 			dedication to continuous learning and improvement drives me to stay updated with the latest
 			technologies and best practices in the industry.
+		</p>
+		<p>
+			Available for hire: remote contract, dedicated full-stack developer engagements, and project-based work
+			for startups, SMEs, and product teams worldwide. Specializing in Java backend development, React frontend,
+			Spring Boot APIs, Flutter mobile apps, AWS cloud deployment, and full-stack SaaS product development.
 		</p>
 	</div>
 	<Next url="#projects" text="Projects" />
