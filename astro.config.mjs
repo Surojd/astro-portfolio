@@ -4,6 +4,7 @@ import icon from 'astro-icon';
 import { defineConfig } from 'astro/config';
 
 import sitemap from '@astrojs/sitemap';
+import singleSitemap from './src/integrations/single-sitemap.ts';
 
 import crittersSlim from 'astro-critters-slim';
 
@@ -13,6 +14,6 @@ export default defineConfig({
             mdi: ['*'],
             devicon: ['*'],
         },
-		}), sitemap(), crittersSlim()],
+		}), sitemap(), singleSitemap, crittersSlim()],
 	site: 'https://surojd.com',
 });
