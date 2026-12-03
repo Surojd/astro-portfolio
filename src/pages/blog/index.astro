@@ -1,6 +1,7 @@
 ---
 import Schema from '@components/Schema.astro';
 import Layout from '@layouts/Layout.astro';
+import { getCollection } from 'astro:content';
 
 const description =
 	'Software engineering notes by Suroj Dangol, full-stack developer in Nepal. Covers Java, Spring Boot, React, Flutter, AWS, SaaS development, WordPress, and Linux/VPS operations. Practical insights for developers, startup founders, and engineering teams building web applications, APIs, and cloud software.';
@@ -44,10 +45,12 @@ const schema = {
 	url: new URL('/blog/', Astro.site).href,
 	author: { '@type': 'Person', name: 'Suroj Dangol', url: new URL('/about/', Astro.site).href },
 };
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <Layout
 	title="Blog"
+	page={4}
 	meta={{
 		title: 'Software Engineering Notes | Full-Stack Developer Suroj Dangol',
 		description,
@@ -65,7 +68,38 @@ const schema = {
 				generic checklists without context.
 			</p>
 		</header>
-		<section aria-labelledby="topics-heading">
+		<section aria-labelledby="posts-heading">
+			<h2 id="posts-heading" class="mb-5 text-2xl font-bold">Latest articles</h2>
+			<div class="space-y-8">
+				{posts.map((post) => {
+					const dateStr = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+					return (
+						<article class="rounded-xl border border-gray-300 p-6 dark:border-gray-700">
+							<div class="mb-2 flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
+								<time datetime={post.data.date.toISOString()}>{dateStr}</time>
+								<span>·</span>
+								<span>{post.data.author}</span>
+								{post.data.readingTime && <><span>·</span><span>{post.data.readingTime} min read</span></>}
+							</div>
+							<h3 class="mb-2 text-xl font-semibold">
+								<a class="underline decoration-orange underline-offset-4 hover:text-orange" href={`/blog/${post.slug}/`}>
+									{post.data.title}
+								</a>
+							</h3>
+							<p class="mb-3 leading-relaxed">{post.data.excerpt}</p>
+							{post.data.tags.length > 0 && (
+								<div class="flex flex-wrap gap-2">
+									{post.data.tags.map((tag) => (
+										<span class="rounded bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">{tag}</span>
+									))}
+								</div>
+							)}
+						</article>
+					);
+				})}
+			</div>
+		</section>
+		<section aria-labelledby="topics-heading" class="mt-12">
 			<h2 id="topics-heading" class="mb-5 text-2xl font-bold">Browse by topic</h2>
 			<div class="grid gap-5 md:grid-cols-2">
 				{topics.map((topic) => (

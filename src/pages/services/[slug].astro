@@ -173,6 +173,81 @@ const schemas = [
 		})),
 	},
 ];
+
+function getFaqItems(slug: string) {
+	switch (slug) {
+		case 'spring-boot-development':
+			return [
+				{ question: 'How much does a Spring Boot API typically cost?', answer: "A focused REST API with basic CRUD operations usually ranges from NPR 50,000 to NPR 150,000 depending on complexity, database design, and authentication requirements. More involved services—those with payment integration, background jobs, or complex business rules—typically fall between NPR 150,000 and NPR 400,000. Hourly contract rates start around NPR 1,500–2,500 for experienced Java developers in Nepal." },
+				{ question: 'What is the usual timeline for a Spring Boot project?', answer: "Simple APIs take two to four weeks from specification to deployment. Medium-complexity services with UI and third-party integrations typically require six to ten weeks. Large refactor or legacy modernization projects often run three to six months. I provide a written estimate after an initial scoping call, with weekly progress updates throughout." },
+				{ question: 'Do you work remotely with international clients?', answer: "Yes. All engagements are remote-first, and most of my clients are based outside Nepal. I work across time zones using Slack, email, and video calls. Deliverables, source code, and documentation are shared through GitHub or GitLab, with deployments managed via CI/CD pipelines to AWS or other providers." },
+				{ question: 'How do I get started with a Spring Boot engagement?', answer: "Send a brief description of your project through the contact form or email, including the problem you are solving, target users, any existing codebase, and preferred timeline. I respond within one business day with a preliminary assessment and a free 30-minute scoping call to discuss feasibility, architecture options, and a fixed-price quote." },
+				{ question: 'Can you work with an existing Spring Boot codebase?', answer: "Absolutely. Many engagements involve continuing work on an existing application rather than building from scratch. I review the repository, assess architectural health and test coverage, then propose a maintenance plan. This includes documenting known technical debt, recommending incremental improvements, and establishing safe deployment practices before introducing new features." },
+			];
+		case 'java-development':
+			return [
+				{ question: 'What is the cost of Java backend development?', answer: "Hourly engagement rates start at NPR 1,500–2,500 depending on seniority and project scope. Fixed-price projects depend heavily on complexity—a straightforward admin panel may cost NPR 80,000–200,000, while a multi-module enterprise application with audit logging and role-based access control can range from NPR 300,000 to NPR 800,000 or more." },
+				{ question: 'Do you handle both greenfield and brownfield Java projects?', answer: "Yes. I regularly work on legacy Java applications, modernizing them incrementally without disrupting production. For greenfield projects, I prefer starting with Spring Boot and Java 17+ to benefit from modern language features like records, pattern matching, and sealed classes, which reduce boilerplate and improve type safety." },
+				{ question: 'What is the typical timeline for a Java project?', answer: "Small standalone services take three to six weeks. Mid-size applications with multiple modules, reporting, and integrations require eight to sixteen weeks. Large-scale enterprise systems can span several months. Each engagement begins with a detailed technical review, after which I provide a phased delivery plan with estimated milestones and acceptance criteria." },
+				{ question: 'Can you join my team as a dedicated remote developer?', answer: "Yes. Dedicated developer engagements are common and structured around agreed working hours aligned with your team's time zone. You provide sprint planning and task assignments; I deliver working code through your repository. Weekly syncs and daily stand-ups are standard practice for long-term contracts." },
+			];
+		case 'saas-development':
+			return [
+				{ question: 'How much does it cost to build a SaaS MVP?', answer: "A focused SaaS MVP with core user flows, authentication, billing integration, and an admin dashboard typically costs between NPR 200,000 and NPR 600,000. The price varies significantly based on whether you need multi-tenancy, real-time collaboration, or complex permission models. Post-MVP feature development is billed hourly or through monthly retainers." },
+				{ question: 'What technologies do you use for SaaS products?', answer: "The backend is usually Spring Boot with PostgreSQL or MySQL, hosted on AWS ECS or App Runner. The frontend is typically React with TypeScript, though Vue.js or plain HTML templates work well for simpler admin interfaces. Authentication uses JWT or OAuth 2.0, and billing integrates with Stripe, Razorpay, or local Nepali gateways like eSewa and Khalti." },
+				{ question: 'How long does it take to launch a SaaS product?', answer: "Most MVPs ship in eight to fourteen weeks when scope is well-defined. Products requiring advanced features—such as AI-powered analytics, real-time chat, or marketplace dynamics—may take four to eight months. I recommend launching with a narrow feature set, gathering user feedback, and iterating rather than trying to build every possible capability upfront." },
+				{ question: 'Do you offer ongoing maintenance after launch?', answer: "Yes. Post-launch retainer packages include bug fixes, security patches, minor feature additions, performance monitoring, and infrastructure management. Retainers typically start at 20–40 hours per month. This is recommended because SaaS products require continuous iteration to remain competitive and secure." },
+			];
+		case 'wordpress-development':
+			return [
+				{ question: 'How much does custom WordPress development cost?', answer: "Minor customization or theme modification ranges from NPR 20,000 to NPR 60,000. Custom functionality—such as membership systems, booking platforms, or API integrations—typically falls between NPR 60,000 and NPR 200,000. Full custom theme and plugin builds for complex business sites can exceed NPR 250,000 depending on requirements." },
+				{ question: 'Can you improve a slow or insecure WordPress site?', answer: "Yes. Common fixes include updating to PHP 8+, replacing bloat-heavy themes and plugins with lightweight alternatives, implementing object caching with Redis or Memcached, optimizing images, configuring CDN layers, and hardening security headers. Most performance audits identify quick wins within the first hour of investigation." },
+				{ question: 'Do you build custom WordPress plugins?', answer: "Yes, custom plugin development is one of my specialties. Rather than relying on multiple third-party plugins that conflict and degrade performance, I write purpose-built plugins tailored to your exact workflow. This approach is faster, more secure, and easier to maintain long-term than stitching together generic solutions." },
+				{ question: 'What is your WordPress workflow and timeline?', answer: "I begin with a technical audit of the existing installation if applicable, then agree on a scope with staging-environment testing before touching production. Standard custom-feature projects take two to five weeks. Site migrations to new hosting are completed within one week, including DNS cutover and rollback planning." },
+			];
+		case 'plugin-development':
+			return [
+				{ question: 'How much does a custom WordPress plugin cost?', answer: "Simple plugins—like a custom short-code wrapper or lightweight API connector—range from NPR 25,000 to NPR 60,000. Moderate-plugins with admin UI, database tables, and WooCommerce or Elementor integrations typically cost NPR 60,000–150,000. Complex plugins involving real-time features, multi-step wizards, or multi-third-party ERP connections can exceed NPR 200,000." },
+				{ question: 'Will my custom plugin be compatible with WordPress updates?', answer: "Yes. I follow official WordPress coding standards and hooks API (actions and filters) rather than hacking core files. This ensures forward compatibility with WordPress core updates and major plugin releases. I also write unit tests using PHPUnit and perform compatibility checks against the latest stable WordPress version before each delivery." },
+				{ question: 'Can you convert an existing plugin into a better custom solution?', answer: "Absolutely. A frequent engagement involves replacing a bundle of bloated plugins with a single lean custom plugin. This reduces dependency risk, improves load times, and gives you full control over the codebase. The migration is handled safely with data preservation and zero downtime using staged rollout procedures." },
+				{ question: 'What is the timeline for plugin development?', answer: "A focused plugin with clearly defined requirements usually takes two to four weeks including testing. Larger plugins with complex admin interfaces and external API integrations require four to eight weeks. I provide bi-weekly demos so you can validate functionality early rather than waiting for a final delivery." },
+			];
+		case 'payment-gateway-integration':
+			return [
+				{ question: 'How much does payment gateway integration cost?', answer: "Integrating a single payment gateway like Stripe or PayPal for a simple checkout flow typically costs NPR 50,000–120,000. Multi-provider setups, recurring billing subscriptions, and escrow-style payment logic range from NPR 120,000 to NPR 350,000. Local Nepali gateways (eSewa, Khalti, ConnectIPS) are integrated within similar budgets once APIs are documented." },
+				{ question: 'Which payment gateways do you integrate with?', answer: "Internationally: Stripe, PayPal, Square, Authorize.Net, Adyen. Region-specific: eSewa, Khalti, ConnectIPS, IME Pay for Nepal; Razorpay, Paytm for India; Flutterwave and Paystack for Africa. I select the best provider based on your target markets, transaction volume, supported currencies, and settlement timelines." },
+				{ question: 'Is payment integration secure and PCI-compliant?', answer: "Security is built in at every layer. Card data never touches your servers—tokens replace raw PANs through provider-hosted checkout or iframe embeds. Webhooks are validated with HMAC signatures, idempotency keys prevent double-charges, and transactions are logged with audit trails. While PCI-DSS certification depends on your overall infra, the integration layer follows best practices rigorously." },
+				{ question: 'What is the typical integration timeline?', answer: "Standard single-gateway integrations complete in two to three weeks. Multi-gateway or subscription-heavy projects require four to eight weeks including sandbox testing, webhook reliability verification, refund flow testing, and production failover validation. I always test the complete money-in and money-out lifecycle before marking a feature done." },
+			];
+		case 'aws-consulting':
+			return [
+				{ question: 'How much does AWS consulting cost?', answer: "Initial architecture reviews are flat-fee engagements ranging from NPR 30,000 to NPR 80,000 depending on the number of services and complexity assessed. Ongoing advisory retainers start at NPR 40,000/month for up to ten hours of consultation. Implementation projects are quoted separately based on scope and are billed hourly or at agreed milestones." },
+				{ question: 'What does an AWS consulting engagement include?', answer: "An assessment covers compute sizing, database selection, networking/VPC design, IAM policies, cost estimation, backup strategies, and deployment automation. I deliver a written report with prioritized recommendations, architecture diagrams, and cost projections. Implementation support is available but optional—you may adopt recommendations independently or request full execution." },
+				{ question: 'Can you help migrate our application to AWS?', answer: "Yes. Migration assessments analyze current infrastructure, estimate downtime windows, and plan data transfer strategies. Lift-and-shift migrations using EC2 or ECS typically take one to two weeks. Refactoring to serverless or containerized architectures may take four to twelve weeks. I handle migration testing, rollback planning, and post-migration monitoring setup." },
+				{ question: 'Do you help optimize existing AWS costs?', answer: "Absolutely. Cost optimization is one of the highest-value services I provide. Typical findings include right-sizing underutilized instances, migrating to Savings Plans or Spot Instances, cleaning up orphaned EBS volumes and unused elastic IPs, enabling S3 Intelligent-Tiering, and consolidating redundant services. Clients often recover 30–50% of their monthly bill after optimization." },
+			];
+		case 'vps-management':
+			return [
+				{ question: 'How much does VPS management cost?', answer: "Recurring monthly management plans start at NPR 10,000–25,000/month for a single application server including updates, monitoring, log rotation, and incident response. Additional servers or specialized tasks (database tuning, firewall rule sets, disaster recovery drills) are priced separately. One-time setup or migration fees range from NPR 15,000 to NPR 40,000." },
+				{ question: 'What does VPS management include?', answer: "Monthly plans cover OS patching, security updates, monitoring alerts (CPU, memory, disk, SSL expiry), automated backup verification, log rotation, failed-login detection, and emergency incident response within agreed SLAs. I manage Ubuntu, Debian, and AlmaLinux/Rocky environments commonly used for Docker, Kubernetes, or traditional LAMP stack deployments." },
+				{ question: 'Can you set up a new VPS from scratch?', answer: "Yes. Initial setup includes OS installation, SSH hardening, firewall configuration (UFW/iptables), fail2ban, automated backups with encrypted snapshots, application deployment via Docker or systemd services, and monitoring instrumentation. A fully configured production-ready VPS typically takes one to two days depending on application complexity." },
+				{ question: 'What happens if my VPS goes down unexpectedly?', answer: "I respond to alerts within agreed SLA windows—typically one to four hours depending on the retainer tier. Emergency diagnostics check process status, resource exhaustion, disk space, network reachability, and application logs. Most outages are resolved within the first hour through restarts, config fixes, or resource scaling. Downtime requiring hardware replacement is escalated to the VPS provider." },
+			];
+		default:
+			return [];
+	}
+}
+
+const faqItems = getFaqItems(service.slug);
+const faqSchema = faqItems.length > 0 ? {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqItems.map((item) => ({
+		'@type': 'Question',
+		name: item.question,
+		acceptedAnswer: { '@type': 'Answer', text: item.answer },
+	})),
+} : null;
 ---
 
 <Layout
@@ -180,6 +255,7 @@ const schemas = [
 	meta={{ title: service.title, description: service.description, url: canonical }}
 >
 	<Schema schema={schemas} />
+	{faqSchema && <Schema schema={faqSchema} />}
 	<main class="mx-auto max-w-4xl px-5 pb-16 pt-16 md:pt-24">
 		<nav aria-label="Breadcrumb" class="mb-6 text-sm text-gray-600 dark:text-gray-300">
 			<ol class="flex flex-wrap gap-2">
@@ -218,6 +294,19 @@ const schemas = [
 				{service.steps.map((step) => <li class="leading-relaxed">{step}</li>)}
 			</ol>
 		</section>
+		{faqItems.length > 0 && (
+			<section class="mb-12" aria-labelledby="faq-heading">
+				<h2 id="faq-heading" class="mb-6 text-2xl font-bold">Frequently asked questions</h2>
+				<div class="space-y-5">
+					{faqItems.map((item) => (
+						<div class="rounded-xl border border-gray-300 p-5 dark:border-gray-700">
+							<h3 class="mb-2 text-lg font-semibold">{item.question}</h3>
+							<p class="text-gray-700 leading-relaxed dark:text-gray-300">{item.answer}</p>
+						</div>
+					))}
+				</div>
+			</section>
+		)}
 		<nav aria-label="Related services and technologies" class="border-t border-gray-300 pt-6 dark:border-gray-700">
 			<h2 class="mb-3 text-xl font-bold">Related expertise</h2>
 			<ul class="flex flex-wrap gap-4">
@@ -229,3 +318,4 @@ const schemas = [
 		</nav>
 	</main>
 </Layout>
+

@@ -4,6 +4,13 @@ import Next from './ui/Next.astro';
 import { yearsOfExperience } from '@utils/years.js';
 
 const years = yearsOfExperience();
+const timeline = [
+	{ from: 2017, to: 2018, role: 'Junior Java Developer', org: 'devLuk Technologies LLC / GSewa Wallet', summary: 'Started my career building Java applications and working with version control in a team environment.' },
+	{ from: 2018, to: 2020, role: 'Senior Java Developer', org: 'Tech Inherit / Asalpasal', summary: 'Developed enterprise-grade Java applications with Spring Boot, focusing on backend architecture and API design.' },
+	{ from: 2020, to: 2024, role: 'Chief Technology Officer', org: 'Code Comma Technology Pty Ltd', summary: 'Led engineering teams and delivered products including Students Employment Services (job platform), many WordPress sites for clients.' },
+	{ from: 2024, to: 2025, role: 'Full-time Parenting / Freelance', org: 'Independent', summary: 'Took a career break for parenting while building ariasys and Bibaabo, plus selective Upwork contracts.' },
+	{ from: 2025, to: null, role: 'Senior Software Engineer', org: 'Infinite Computer Solutions', summary: 'Currently working as a senior engineer on hybrid teams, delivering full-stack solutions.' },
+];
 ---
 
 <Section title="About" id="about">
@@ -28,11 +35,61 @@ const years = yearsOfExperience();
 			dedication to continuous learning and improvement drives me to stay updated with the latest
 			technologies and best practices in the industry.
 		</p>
-		<p>
-			Available for hire: remote contract, dedicated full-stack developer engagements, and project-based work
-			for startups, SMEs, and product teams worldwide. Specializing in Java backend development, React frontend,
-			Spring Boot APIs, Flutter mobile apps, AWS cloud deployment, and full-stack SaaS product development.
-		</p>
+	</div>
+	<div class="px-4 pb-6">
+		<h3 class="mb-4 text-xl font-bold">Professional timeline</h3>
+		<ol class="relative border-l-2 border-orange pl-6">
+			{timeline.map((entry) => (
+				<li class="mb-6 last:mb-0">
+					<span class="absolute -left-[31px] mt-1.5 h-3 w-3 rounded-full bg-orange"></span>
+					<div class="flex flex-wrap items-baseline gap-2 text-sm text-gray-500 dark:text-gray-400">
+						<time>{entry.from}</time>
+						<span>–</span>
+						<time>{entry.to ?? 'Present'}</time>
+						<span>·</span>
+						<span class="font-semibold text-gray-800 dark:text-gray-200">{entry.role}</span>
+						<span>at</span>
+						<span class="font-semibold text-gray-800 dark:text-gray-200">{entry.org}</span>
+					</div>
+					<p class="mt-1 leading-relaxed">{entry.summary}</p>
+				</li>
+			))}
+		</ol>
+	</div>
+	<div class="px-4 pb-6">
+		<h3 class="mb-4 text-xl font-bold">Education</h3>
+		<ol class="relative border-l-2 border-orange pl-6">
+			<li class="mb-6 last:mb-0">
+				<span class="absolute -left-[31px] mt-1.5 h-3 w-3 rounded-full bg-orange"></span>
+				<div class="flex flex-wrap items-baseline gap-2 text-sm text-gray-500 dark:text-gray-400">
+					<time>2012</time><span>–</span><time>2014</time>
+					<span>·</span>
+					<span class="font-semibold text-gray-800 dark:text-gray-200">Bachelor of Science in Information Technology</span>
+					<span>at</span>
+					<span class="font-semibold text-gray-800 dark:text-gray-200">Kuvempu University</span>
+				</div>
+			</li>
+			<li class="mb-6 last:mb-0">
+				<span class="absolute -left-[31px] mt-1.5 h-3 w-3 rounded-full bg-orange"></span>
+				<div class="flex flex-wrap items-baseline gap-2 text-sm text-gray-500 dark:text-gray-400">
+					<time>2011</time><span>–</span><time>2014</time>
+					<span>·</span>
+					<span class="font-semibold text-gray-800 dark:text-gray-200">Associate Degree in Programming</span>
+					<span>at</span>
+					<span class="font-semibold text-gray-800 dark:text-gray-200">NIIT</span>
+				</div>
+			</li>
+			<li class="mb-6 last:mb-0">
+				<span class="absolute -left-[31px] mt-1.5 h-3 w-3 rounded-full bg-orange"></span>
+				<div class="flex flex-wrap items-baseline gap-2 text-sm text-gray-500 dark:text-gray-400">
+					<time>2009</time><span>–</span><time>2011</time>
+					<span>·</span>
+					<span class="font-semibold text-gray-800 dark:text-gray-200">Computer Science</span>
+					<span>at</span>
+					<span class="font-semibold text-gray-800 dark:text-gray-200">Pinnacle Academy</span>
+				</div>
+			</li>
+		</ol>
 	</div>
 	<Next url="#projects" text="Projects" />
 </Section>

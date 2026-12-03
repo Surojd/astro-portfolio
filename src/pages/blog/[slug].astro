@@ -1,0 +1,87 @@
+---
+import Schema from '@components/Schema.astro';
+import Layout from '@layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+export interface Props {
+	slug: string;
+}
+
+export async function getStaticPaths() {
+	const allPosts = await getCollection('blog');
+	return allPosts.map((post) => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+const allPosts = await getCollection('blog');
+const post = allPosts.find((p) => p.slug === slug);
+
+if (!post) {
+	throw new Error(`Blog post not found: ${slug}`);
+}
+
+const canonical = `/blog/${post.slug}/`;
+const dateStr = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const schemas = [{
+	'@context': 'https://schema.org',
+	'@type': 'Article',
+	headline: post.data.title,
+	description: post.data.excerpt,
+	image: post.data.image ?? `${Astro.site}/images/card-design.webp`,
+	datePublished: post.data.date.toISOString(),
+	dateModified: post.data.date.toISOString(),
+	author: { '@type': 'Person', name: post.data.author },
+	publisher: { '@type': 'Organization', name: 'Suroj Dangol', logo: { '@type': 'ImageObject', url: '/favicon.svg' } },
+	mainEntityOfPage: canonical,
+}];
+---
+
+<Layout
+	title={post.data.title}
+	page={4}
+	meta={{
+		title: `${post.data.title} | Software Engineering Notes`,
+		description: post.data.excerpt,
+		url: canonical,
+		type: 'article',
+		image: post.data.image,
+	}}
+>
+	<Schema schema={schemas} />
+	<main class="mx-auto max-w-3xl px-5 pb-16 pt-16 md:pt-24">
+		<nav aria-label="Breadcrumb" class="mb-6 text-sm text-gray-600 dark:text-gray-300">
+			<ol class="flex flex-wrap gap-2">
+				<li><a class="underline hover:text-orange" href="/">Home</a><span aria-hidden="true"> / </span></li>
+				<li><a class="underline hover:text-orange" href="/blog/">Blog</a><span aria-hidden="true"> / </span></li>
+				<li><span aria-current="page">{post.data.title}</span></li>
+			</ol>
+		</nav>
+		<article>
+			<header class="mb-8">
+				<h1 class="mb-4 text-3xl font-bold md:text-4xl">{post.data.title}</h1>
+				<div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
+					<time datetime={post.data.date.toISOString()}>{dateStr}</time>
+					<span>·</span>
+					<span>{post.data.author}</span>
+					{post.data.readingTime && <><span>·</span><span>{post.data.readingTime} min read</span></>}
+				</div>
+			</header>
+			{post.data.image && (
+				<img
+					src={post.data.image}
+					alt={post.data.title}
+					class="mb-8 w-full rounded-xl object-cover"
+					width={1200}
+					height={630}
+					loading="lazy"
+				/>
+			)}
+			<div class="prose prose-gray max-w-none dark:prose-invert">
+				<div set:html={post.body} />
+			</div>
+			<footer class="mt-10 border-t border-gray-300 pt-6 dark:border-gray-700">
+				<a class="inline-flex items-center gap-1 text-orange underline hover:opacity-80" href="/blog/">← Back to all articles</a>
+			</footer>
+		</article>
+	</main>
+</Layout>

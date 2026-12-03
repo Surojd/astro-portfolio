@@ -4,10 +4,28 @@ import Hero from '@components/Hero.astro';
 import Projects from '@components/Projects.astro';
 import TechnologyStack from '@components/TechnologyStack.astro';
 import Layout from '@layouts/Layout.astro';
+import Schema from '@components/Schema.astro';
 import { yearsLabel } from '@utils/years.js';
 
 const description =
 	`Hire a full-stack developer in Nepal for custom web development, SaaS products, Spring Boot APIs, and React applications. ${yearsLabel()} years building scalable software for startups and SMEs worldwide. Available for remote contract, dedicated, and project-based work.`;
+const faqItems = [
+	{ question: 'How much does a typical project cost?', answer: "Project costs vary widely based on scope. A focused Spring Boot API or WordPress customization usually ranges from NPR 50,000 to NPR 150,000. Full SaaS MVPs with authentication, billing, and admin dashboards typically fall between NPR 200,000 and NPR 600,000. Hourly rates for ongoing work start around NPR 1,500–2,500. I provide a detailed written estimate after our initial scoping call." },
+	{ question: 'How long does a project take to complete?', answer: "Small feature projects take two to four weeks. Medium-complexity applications like a SaaS MVP with core workflows ship in eight to fourteen weeks. Larger enterprise systems or multi-module platforms can span three to six months. Each engagement includes a phased delivery plan with weekly milestones so you can see progress continuously rather than waiting for a final handover." },
+	{ question: 'Do you work remotely with international clients?', answer: "Yes. Remote-first collaboration is standard for all my engagements. I work across time zones using Slack, email, and scheduled video calls. Source code, documentation, and deployments are shared through GitHub or GitLab, and CI/CD pipelines ensure transparent, automated delivery. Most of my clients are based outside Nepal." },
+	{ question: 'How do I get started on a project with you?', answer: "Send a brief project description through the contact form or email, including your goals, target users, preferred timeline, and any budget range. I respond within one business day and offer a free 30-minute scoping call to discuss feasibility, architecture options, and a fixed-price quote before any work begins." },
+	{ question: 'Can you work with my existing codebase?', answer: "Absolutely. Many engagements involve continuing or modernizing existing applications rather than building from scratch. I review the repository for architectural health, test coverage, and known technical debt, then propose an incremental improvement plan with safe deployment practices. Legacy Java, React, or WordPress projects are common starting points." },
+	{ question: 'What if I need ongoing support after launch?', answer: "Post-launch maintenance and iterative feature development are available through monthly retainers. Retainers include bug fixes, security patches, performance monitoring, infrastructure management, and a set number of development hours for new features. This is recommended for SaaS products that require continuous iteration and security updates." },
+];
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqItems.map((item) => ({
+		'@type': 'Question',
+		name: item.question,
+		acceptedAnswer: { '@type': 'Answer', text: item.answer },
+	})),
+};
 ---
 
 <Layout
@@ -18,11 +36,23 @@ const description =
 		url: '/',
 	}}
 >
+	<Schema schema={faqSchema} />
 	<main id="main">
 		<Hero />
 		<About />
 		<Projects />
 		<TechnologyStack />
+		<section id="faq" class="mx-auto max-w-4xl px-5 pb-16 pt-12 md:pt-16">
+			<h2 class="mb-8 text-center text-3xl font-bold md:text-4xl">Frequently asked questions</h2>
+			<div class="grid gap-5">
+				{faqItems.map((item) => (
+					<div class="rounded-xl border border-gray-300 p-6 dark:border-gray-700">
+						<h3 class="mb-2 text-lg font-semibold">{item.question}</h3>
+						<p class="text-gray-700 leading-relaxed dark:text-gray-300">{item.answer}</p>
+					</div>
+				))}
+			</div>
+		</section>
 	</main>
 
 	<div
