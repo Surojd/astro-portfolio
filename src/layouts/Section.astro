@@ -3,9 +3,10 @@ interface Astro {
 	title?: string;
 	id?: string;
 	class?: string;
+	headerType?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 }
 
-const { id, title, class: className } = Astro.props;
+const { id, title, class: className, headerType } = Astro.props;
 ---
 
 <section
@@ -16,7 +17,12 @@ const { id, title, class: className } = Astro.props;
 	{
 		title && (
 			<div class="sticky top-0 z-10 grid place-items-center bg-white p-4 dark:bg-black md:pt-14">
-				<h2 class="font-monospace text-2xl text-orange lg:text-4xl">{title}</h2>
+				{headerType === 'h1' && <h1 class="font-monospace text-2xl text-orange lg:text-4xl">{title}</h1>}
+				{headerType === 'h2' && <h2 class="font-monospace text-2xl text-orange lg:text-4xl">{title}</h2>}
+				{headerType === 'h3' && <h3 class="font-monospace text-2xl text-orange lg:text-4xl">{title}</h3>}
+				{headerType === 'h4' && <h4 class="font-monospace text-2xl text-orange lg:text-4xl">{title}</h4>}
+				{headerType === 'h5' && <h5 class="font-monospace text-2xl text-orange lg:text-4xl">{title}</h5>}
+				{headerType === 'h6' && <h6 class="font-monospace text-2xl text-orange lg:text-4xl">{title}</h6>}
 				<span class="h-1 w-10 bg-orange" />
 			</div>
 		)
