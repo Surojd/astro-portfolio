@@ -41,6 +41,12 @@ const personSchema = {
 		addressLocality: 'Lalitpur',
 		addressCountry: 'NP',
 	},
+	sameAs: [
+		'https://www.linkedin.com/in/surojd/',
+		'https://github.com/Surojd',
+		'https://www.upwork.com/freelancers/surojd',
+		'https://www.facebook.com/surojdeveloper',
+	],
 	knowsAbout: [
 		'Java',
 		'Spring Boot',
@@ -64,6 +70,19 @@ const personSchema = {
 		'Startup MVP development',
 	],
 };
+const organizationSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	name: 'Suroj Dangol',
+	url: new URL('/', Astro.site ?? 'https://surojd.com').href,
+	logo: `${Astro.site}/favicon.svg`,
+	sameAs: [
+		'https://www.linkedin.com/in/surojd/',
+		'https://github.com/Surojd',
+		'https://www.upwork.com/freelancers/surojd',
+		'https://www.facebook.com/surojdeveloper',
+	],
+};
 ---
 
 <!doctype html>
@@ -77,7 +96,7 @@ const personSchema = {
 			image={image}
 			type={meta?.type}
 		/>
-		<Schema schema={personSchema} />
+		<Schema schema={[personSchema, organizationSchema]} />
 		<meta name="author" content="Suroj Dangol" />
 		<meta name="theme-color" content="#000000" />
 		<meta name="referrer" content="strict-origin-when-cross-origin" />
