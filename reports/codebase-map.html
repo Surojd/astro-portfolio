@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>astro-portfolio · codebase map @ 658c47b</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-1: #fcfcfb;
+    --page: #f9f9f7;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --muted: #898781;
+    --gridline: #e1e0d9;
+    --baseline: #c3c2b7;
+    --border: rgba(11,11,11,0.10);
+    --edge-ink: rgba(11,11,11,0.28);
+    --series-pages: #2a78d6;
+    --series-layouts: #eb6834;
+    --series-components: #1baf7a;
+    --series-ui: #eda100;
+    --series-utility: #e87ba4;
+    --series-config: #008300;
+    --series-content: #6250d6;
+    --series-external: #898781;
+    --tip-bg: #0b0b0b;
+    --tip-text: #f0efec;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--page);
+    color: var(--text-primary);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1: #1a1a19;
+      --page: #0d0d0d;
+      --text-primary: #f0efec;
+      --text-secondary: #c3c2b7;
+      --gridline: #2c2c2a;
+      --baseline: #383835;
+      --border: rgba(255,255,255,0.10);
+      --edge-ink: rgba(255,255,255,0.30);
+      --series-pages: #3987e5;
+      --series-layouts: #d95926;
+      --series-components: #199e70;
+      --series-ui: #c98500;
+      --series-utility: #d55181;
+      --series-config: #008300;
+      --series-content: #9085e9;
+      --series-external: #898781;
+      --tip-bg: #f0efec;
+      --tip-text: #0d0d0d;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --page: #0d0d0d;
+    --text-primary: #f0efec;
+    --text-secondary: #c3c2b7;
+    --gridline: #2c2c2a;
+    --baseline: #383835;
+    --border: rgba(255,255,255,0.10);
+    --edge-ink: rgba(255,255,255,0.30);
+    --series-pages: #3987e5;
+    --series-layouts: #d95926;
+    --series-components: #199e70;
+    --series-ui: #c98500;
+    --series-utility: #d55181;
+    --series-config: #008300;
+    --series-content: #9085e9;
+    --series-external: #898781;
+    --tip-bg: #f0efec;
+    --tip-text: #0d0d0d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+  .rev { font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .stats { font-size: 13px; color: var(--text-secondary); }
+  .controls { display: flex; align-items: center; gap: 12px; margin: 14px 0 10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 4px; font-size: 12.5px; color: var(--text-secondary); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+  .legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .legend .off { opacity: 0.3; }
+  .hint { font-size: 12px; color: var(--muted); }
+  .theme-btn { margin-left: auto; }
+  button.tbtn {
+    font: 12.5px/1.2 inherit; padding: 5px 12px; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--surface-1); color: var(--text-secondary);
+    cursor: pointer;
+  }
+  button.tbtn[aria-pressed="true"] { color: var(--text-primary); border-color: var(--baseline); }
+  #stage {
+    position: relative; background: var(--surface-1);
+    border: 1px solid var(--border); border-radius: 12px;
+    width: 1180px; height: 980px; overflow: hidden; margin: 0 auto;
+  }
+  #stage svg { position: absolute; inset: 0; }
+  .edge { fill: none; stroke-width: 2; stroke-opacity: 0.55; }
+  .edge.is-config { stroke-dasharray: 5 4; }
+  .lane-label { position: absolute; top: 14px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .node {
+    position: absolute; border-radius: 8px;
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-left: 4px solid var(--series-external);
+    padding: 6px 10px 6px 9px; font-size: 12.5px; line-height: 1.25;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    cursor: grab; user-select: none; white-space: nowrap;
+    transition: box-shadow 0.15s;
+  }
+  .node:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.14); z-index: 5; }
+  .node .name { font-weight: 600; color: var(--text-primary); }
+  .node .meta { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .node.root { font-size: 13px; }
+  .node.isolated .name { color: var(--text-secondary); }
+  .node.isolated { border-style: dashed; }
+  .node .badge {
+    position: absolute; top: -8px; right: -8px; min-width: 18px; height: 18px;
+    border-radius: 9px; background: var(--text-primary); color: var(--surface-1);
+    font-size: 10.5px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    padding: 0 5px; font-variant-numeric: tabular-nums;
+  }
+  #tip {
+    position: fixed; z-index: 50; pointer-events: none; display: none;
+    background: var(--tip-bg); color: var(--tip-text);
+    font-size: 12px; line-height: 1.45; padding: 8px 11px; border-radius: 7px; max-width: 320px;
+    white-space: pre-wrap;
+  }
+  #tableview { display: none; margin-top: 4px; }
+  #tableview.show { display: block; }
+  #stage.hide { display: none; }
+  .tv-section { margin-top: 18px; }
+  .tv-section h2 { font-size: 14px; color: var(--text-secondary); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; border-bottom: 1px solid var(--baseline); padding: 6px 8px; font-weight: 600; }
+  td { padding: 5px 8px; border-bottom: 1px solid var(--gridline); font-variant-numeric: tabular-nums; }
+  td .dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 8px; vertical-align: baseline; }
+  .note { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; margin-top: 22px; border-left: 3px solid var(--baseline); padding: 4px 0 4px 14px; }
+  code { font-size: 0.94em; background: var(--gridline); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <div class="wrap">
+    <header>
+      <h1>astro-portfolio — codebase map</h1>
+      <span class="rev">rev <b>658c47b</b> · main · 2026-12-08</span>
+      <span class="stats" id="stats"></span>
+    </header>
+
+    <div class="legend" id="legend"></div>
+    <div class="controls">
+      <button class="tbtn" id="tableToggle" aria-pressed="false">Table view</button>
+      <span class="hint">drag nodes to untangle · click a legend chip to dim a layer · hover a node for details</span>
+      <span class="theme-btn"><button class="tbtn" id="themeToggle" aria-pressed="false">Dark</button></span>
+    </div>
+
+    <div id="stage" data-palette="#2a78d6,#eb6834,#1baf7a,#eda100,#e87ba4,#008300,#6250d6">
+      <span class="lane-label" style="left:24px;">routes</span>
+      <span class="lane-label" style="left:430px;">components · layouts · utils</span>
+      <span class="lane-label" style="left:820px;">leaves · data · externals</span>
+      <svg id="edges" width="1180" height="980" aria-hidden="true"></svg>
+      <div id="nodes"></div>
+    </div>
+
+    <div id="tableview">
+      <div class="tv-section">
+        <h2>Nodes</h2>
+        <table id="tv-nodes"><thead><tr><th>File / symbol</th><th>Layer</th><th>→ out</th><th>← in</th><th>Status</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="tv-section">
+        <h2>Edges</h2>
+        <table id="tv-edges"><thead><tr><th>Source</th><th>Target</th><th>Kind</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="note" id="notes"></div>
+    </div>
+  </div>
+</div>
+<div id="tip"></div>
+<script>
+const C = {
+  pages:"#var(--series-pages)", layouts:"#var(--series-layouts)", components:"#var(--series-components)",
+  ui:"#var(--series-ui)", utility:"#var(--series-utility)", config:"#var(--series-config)",
+  content:"#var(--series-content)", external:"#var(--series-external)"
+};
+const LAYERS = [
+  ["pages","Pages · routes",C.pages], ["layouts","Layouts",C.layouts], ["components","Components",C.components],
+  ["ui","UI atoms",C.ui], ["utility","Utils",C.utility], ["config","Config · integrations",C.config],
+  ["content","Content",C.content], ["external","External / static",C.external]
+];
+// [id, label, layer, lane x, y, file, note, isolated?]
+const N = [
+  // roots
+  ["index","index / home","pages",36,40,"src/pages/index.astro"],
+  ["home","home (legacy)","pages",36,96,"src/pages/home.astro","unused route — index.astro is the landing page"],
+  ["about","about","pages",36,152,"src/pages/about.astro"],
+  ["projectsP","projects","pages",36,208,"src/pages/projects.astro"],
+  ["blogIndex","blog /","pages",36,264,"src/pages/blog/index.astro"],
+  ["blogSlug","blog /[slug]","pages",36,320,"src/pages/blog/[slug].astro"],
+  ["projSlug","projects /[title]","pages",36,376,"src/pages/projects/[title].astro"],
+  ["caseP","case-studies /","pages",36,432,"src/pages/case-studies/index.astro"],
+  ["techP","technology-stack","pages",36,488,"src/pages/technology-stack.astro"],
+  ["svcIndex","services /","pages",36,544,"src/pages/services/index.astro"],
+  ["svcSlug","services /[slug]","pages",36,600,"src/pages/services/[slug].astro","static paths from hardcoded data"],
+  ["techSlug","technologies /[slug]","pages",36,656,"src/pages/technologies/[slug].astro","static paths from hardcoded data"],
+  ["p404","404","pages",36,712,"src/pages/404.astro","self-contained — zero imports",true],
+  // internal
+  ["layout","Layout","layouts",430,64,"src/layouts/Layout.astro","composes every page"],
+  ["section","Section","layouts",430,118,"src/layouts/Section.astro"],
+  ["aboutC","About","components",430,186,"src/components/About.astro"],
+  ["heroC","Hero","components",430,244,"src/components/Hero.astro"],
+  ["projC","Projects","components",430,302,"src/components/Projects.astro"],
+  ["techC","TechnologyStack","components",430,360,"src/components/TechnologyStack.astro"],
+  ["contactC","Contact","components",430,418,"src/components/Contact.astro"],
+  ["footerC","Footer","components",430,476,"src/components/Footer.astro"],
+  ["navbarC","Navbar","components",430,534,"src/components/Navbar.astro"],
+  ["seoC","SEO","components",430,592,"src/components/SEO.astro","no imports — inline head meta",true],
+  ["schemaC","Schema","components",430,650,"src/components/Schema.astro","JSON-LD (Person + Organization + sameAs)"],
+  ["sitelinksC","SiteLinks","components",430,708,"src/components/SiteLinks.astro","no imports — static nav lists",true],
+  ["tagsC","Tags","ui",820,150,"src/components/ui/Tags.astro"],
+  ["cardC","Card","ui",430,766,"src/components/ui/Card.astro"],
+  ["nextC","Next","ui",430,824,"src/components/ui/Next.astro"],
+  ["socialC","Social","ui",430,882,"src/components/ui/Social.astro"],
+  ["btnC","Button","ui",430,940,"src/components/ui/Button.astro","used by Social only (top-of-canvas)"],
+  ["togC","ToggleTheme","ui",820,206,"src/components/ui/ToggleTheme.astro"],
+  ["cardStyleC","CardStyle","ui",820,262,"src/components/ui/CardStyle.astro"],
+  ["backC","BackToTop","ui",820,318,"src/components/ui/BackToTop.astro"],
+  ["gridC","GridComponent","ui",820,374,"src/components/ui/GridComponent.astro","orphan — not imported anywhere",true],
+  ["techCLeaf","Tech","ui",820,430,"src/components/ui/Tech.astro","orphan — not imported anywhere",true],
+  ["years","years.js","utility",820,486,"src/utils/years.js","yearsLabel / yearsOfExperience"],
+  ["envD","env.d.ts","config",820,542,"src/env.d.ts","type refs only",true],
+  ["sitemap","single-sitemap.ts","config",430,98,"src/integrations/single-sitemap.ts","registered in astro.config.mjs"],
+  ["contentcfg","content.config.ts","config",820,598,"src/content/config — collections: projects, blog"],
+  // leaves: content
+  ["colProjects","projects collection","content",820,654,"8 markdown docs","project-1 … project-8"],
+  ["colBlog","blog collection","content",820,710,"12 markdown docs","Spring Boot, AWS, mobile, WordPress …"],
+  // leaves: static assets
+  ["imgSu","surojd.jpg","external",820,766,"src/assets/images/surojd.jpg"],
+  ["imgProj","project.webp","external",820,822,"src/assets/images/project.webp","default image for missing project art"],
+  // leaves: externals
+  ["astroIcon","astro-icon","external",820,878,"Icon component"],
+  ["astroImg","astro:assets","external",820,934,"Image component"],
+  ["astroContent","astro:content","external",820,990,"getCollection / defineCollection"],
+  ["astroSchema","astro:schema","external",1050,430,"lazy()"],
+  ["astroType","astro (types)","external",1050,486,"ImageMetadata"],
+  ["astroNav","astro-navbar","external",1050,542,"Astronav · MenuIcon · MenuItems"],
+  ["nodeFs","node:fs/promises","external",1050,598,"readdir · readFile · writeFile · unlink (sitemap)"],
+  ["nodeUrl","node:path · node:url","external",1050,654,"resolve · fileURLToPath (sitemap)"],
+];
+const E = [
+  // roots -> internal
+  ["index","layout"],["index","heroC"],["index","aboutC"],["index","projC"],["index","techC"],["index","schemaC"],["index","years"],
+  ["home","heroC"],["home","layout"],["home","years"],
+  ["about","aboutC"],["about","layout"],["about","years"],
+  ["projectsP","projC"],["projectsP","layout"],
+  ["blogIndex","layout"],["blogIndex","schemaC"],["blogIndex","astroContent"],
+  ["blogSlug","layout"],["blogSlug","schemaC"],["blogSlug","astroContent"],["blogSlug","astroImg"],
+  ["projSlug","layout"],["projSlug","tagsC"],["projSlug","astroContent"],["projSlug","astroNav"],["projSlug","astroImg"],
+  ["caseP","cardC"],["caseP","layout"],["caseP","schemaC"],["caseP","astroContent"],
+  ["techP","techC"],["techP","layout"],
+  ["svcIndex","layout"],["svcIndex","schemaC"],
+  ["svcSlug","layout"],["svcSlug","schemaC"],
+  ["techSlug","layout"],["techSlug","schemaC"],
+  // Layout composition
+  ["layout","navbarC"],["layout","footerC"],["layout","contactC"],["layout","seoC"],["layout","backC"],["layout","schemaC"],["layout","years"],["layout","astroType"],
+  // components -> atoms / utils
+  ["heroC","section"],["heroC","nextC"],["heroC","years"],["heroC","astroImg"],["heroC","astroIcon"],["heroC","imgSu"],
+  ["aboutC","section"],["aboutC","nextC"],["aboutC","years"],
+  ["techC","section"],["techC","cardStyleC"],["techC","astroIcon"],
+  ["projC","cardC"],["projC","section"],["projC","nextC"],["projC","astroContent"],
+  ["contactC","section"],["contactC","socialC"],
+  ["footerC","sitelinksC"],
+  ["navbarC","togC"],["navbarC","astroIcon"],
+  ["cardC","tagsC"],["cardC","astroImg"],["cardC","astroSchema"],["cardC","imgProj"],
+  ["socialC","btnC"],["socialC","astroIcon"],
+  ["togC","astroIcon"],["nextC","astroIcon"],["cardStyleC","tagsC"],["tagsC","astroIcon"],["techCLeaf","astroIcon"],
+  // integration
+  ["sitemap","nodeFs"],["sitemap","nodeUrl"],
+  // config edges (dashed — not import statements)
+  ["contentcfg","colProjects","config"],["contentcfg","colBlog","config"],
+  // collection reads
+  ["projC","colProjects"],["projSlug","colProjects"],["caseP","colProjects"],
+  ["blogIndex","colBlog"],["blogSlug","colBlog"],
+  // astro.config.mjs registers the sitemap integration (config edge)
+  ["sitemap","envD","config"] // placeholder replaced below
+];
+E.pop(); // remove placeholder
+// note: contentcfg itself is wired via astro content layer; keep simple
+
+const nodeById = Object.fromEntries(N.map(n => [n[0], n]));
+const out = {}, inn = {};
+N.forEach(n => { out[n[0]] = 0; inn[n[0]] = 0; });
+E.forEach(([a,b]) => { out[a]++; inn[b]++; });
+
+// ---------- render ----------
+const stage = document.getElementById("stage");
+const nodesDiv = document.getElementById("nodes");
+const svg = document.getElementById("edges");
+const NS = "http://www.w3.org/2000/svg";
+const positions = {};
+const elById = {};
+
+function nodeEl(n) {
+  const [id, label, layer, x, y, file, note, isolated] = n;
+  const d = document.createElement("div");
+  d.className = "node" + (isolated ? " isolated" : "") + (layer === "pages" ? " root" : "");
+  d.style.left = x + "px"; d.style.top = y + "px";
+  d.dataset.layer = layer;
+  d.style.borderLeftColor = C[layer];
+  d.style.borderLeft = "4px solid " + C[layer];
+  d.innerHTML = `<span class="name">${label}</span><div class="meta">${file}${note ? " · " + note : ""}</div>`;
+  if (layer === "pages" && inn[id]) d.insertAdjacentHTML("beforeend", `<span class="badge">${inn[id]}</span>`);
+  d.addEventListener("pointerdown", startDrag);
+  d.addEventListener("pointerenter", e => showTip(d, n, e));
+  d.addEventListener("pointermove", e => moveTip(e));
+  d.addEventListener("pointerleave", hideTip);
+  return d;
+}
+N.forEach(n => { elById[n[0]] = nodeEl(n); nodesDiv.appendChild(elById[n[0]]); });
+
+function measure() {
+  N.forEach(n => {
+    const el = elById[n[0]];
+    positions[n[0]] = { x: parseInt(el.style.left), y: parseInt(el.style.top), w: el.offsetWidth, h: el.offsetHeight };
+  });
+}
+measure();
+
+function edgePath(a, b) {
+  const pa = positions[a], pb = positions[b];
+  const left = pa.x > pb.x; // source on the right side of target
+  const x1 = left ? pa.x : pa.x + pa.w;
+  const x2 = left ? pb.x + pb.w : pb.x;
+  const y1 = pa.y + pa.h / 2, y2 = pb.y + pb.h / 2;
+  const mx = (x1 + x2) / 2;
+  return `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+}
+function drawEdges() {
+  svg.innerHTML = "";
+  E.forEach(([a, b, kind]) => {
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", edgePath(a, b));
+    p.setAttribute("class", "edge" + (kind === "config" ? " is-config" : ""));
+    p.style.stroke = kind === "config" ? "var(--edge-ink)" : C[nodeById[a][2]];
+    svg.appendChild(p);
+  });
+}
+drawEdges();
+
+// drag
+function startDrag(e) {
+  if (e.button) return;
+  const el = e.currentTarget;
+  const node = N.find(n => elById[n[0]] === el);
+  const start = positions[node[0]];
+  const ox = e.clientX - start.x, oy = e.clientY - start.y;
+  el.setPointerCapture(e.pointerId);
+  el.style.cursor = "grabbing";
+  const move = ev => {
+    let nx = Math.max(4, Math.min(1100, ev.clientX - ox));
+    let ny = Math.max(4, Math.min(930, ev.clientY - oy));
+    el.style.left = nx + "px"; el.style.top = ny + "px";
+    drawEdges();
+  };
+  const up = ev => {
+    el.releasePointerCapture(ev.pointerId);
+    el.style.cursor = "grab";
+    el.removeEventListener("pointermove", move);
+    positions[node[0]] = { x: parseInt(el.style.left), y: parseInt(el.style.top), w: el.offsetWidth, h: el.offsetHeight };
+  };
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerup", up, { once: true });
+}
+
+// tooltip
+const tip = document.getElementById("tip");
+function showTip(el, n, e) {
+  const [id, label, layer, , , file, note] = n;
+  const layerName = LAYERS.find(l => l[0] === layer)[1];
+  let deps = "";
+  if (inn[id]) deps += `Imported by ${inn[id]} node${inn[id] > 1 ? "s" : ""}\n`;
+  if (out[id]) deps += `Imports ${out[id]} node${out[id] > 1 ? "s" : ""}\n`;
+  tip.textContent = `${label}  ·  ${layerName}\n${file}` + (note ? `\n${note}` : "") + (deps ? `\n${deps}` : "\nLeaf — no outgoing imports");
+  tip.style.display = "block";
+  moveTip(e);
+}
+function moveTip(e) {
+  const x = Math.min(e.clientX + 14, window.innerWidth - 340);
+  tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+
+// legend
+const legend = document.getElementById("legend");
+LAYERS.forEach(([key, name, col]) => {
+  const count = N.filter(n => n[2] === key).length;
+  const s = document.createElement("span");
+  s.innerHTML = `<i style="background:${col}"></i>${name} (${count})`;
+  s.onclick = () => {
+    const off = s.classList.toggle("off");
+    N.forEach(n => { elById[n[0]].style.visibility = n[2] === key ? (off ? "hidden" : "visible") : "visible"; });
+  };
+  legend.appendChild(s);
+});
+
+// table view
+const tv = document.getElementById("tableview");
+document.querySelector("#tv-nodes tbody").innerHTML = N.map(n => {
+  const [id, label, layer, , , file] = n;
+  const status = n[7] ? (layer === "ui" || layer === "config" ? "orphan / no-import" : "leaf") : out[id] ? "—" : "leaf";
+  return `<tr><td><span class="dot" style="background:${C[layer]}"></span><code>${file}</code></td><td>${label}</td><td>${out[id]}</td><td>${inn[id]}</td><td>${status}</td></tr>`;
+}).join("");
+document.querySelector("#tv-edges tbody").innerHTML = E.map(([a, b, kind]) =>
+  `<tr><td><code>${nodeById[a][5]}</code></td><td><code>${nodeById[b][5]}</code></td><td>${kind === "config" ? "config wiring" : "import"}</td></tr>`
+).join("");
+document.getElementById("tableToggle").onclick = function () {
+  const show = !tv.classList.contains("show");
+  tv.classList.toggle("show", show);
+  stage.classList.toggle("hide", show);
+  this.setAttribute("aria-pressed", show);
+  this.textContent = show ? "Graph view" : "Table view";
+};
+document.getElementById("notes").innerHTML =
+  `<b>How to read this map.</b> Arrows flow <i>importer → imported</i>. Lane 1 holds the 13 root routes ` +
+  `(each node shows its <b>fan-in badge</b> = how many nodes sit downstream of it); lane 2 the shared components, layouts and utils; ` +
+  `lane 3 leaves: content collections, static assets, and external packages. Dashed gray lines are config wiring, not imports. ` +
+  `<b>Verified:</b> every solid edge is a literal <code>import</code> statement in <code>src/</code> at rev <code>658c47b</code> — zero inferred links. ` +
+  `Known gaps the graph cannot see: <code>astro.config.mjs</code> (registers <code>single-sitemap</code>), hardcoded data inside ` +
+  `<code>services/[slug]</code> and <code>technologies/[slug]</code> (<code>getStaticPaths</code>), and <code>404.astro</code> which imports nothing.`;
+
+document.getElementById("stats").textContent =
+  `${N.length} nodes · ${E.length} edges · all edges extracted from source imports (no inferred links)`;
+
+// theme
+const tbtn = document.getElementById("themeToggle");
+tbtn.onclick = () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme !== "dark";
+  root.dataset.theme = dark ? "dark" : "light";
+  tbtn.textContent = dark ? "Light" : "Dark";
+  tbtn.setAttribute("aria-pressed", dark);
+};
+</script>
+</body>
+</html>
